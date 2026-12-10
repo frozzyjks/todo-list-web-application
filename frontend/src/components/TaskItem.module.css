@@ -1,0 +1,231 @@
+.item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+  animation: fade-in-up 220ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  transition:
+    background-color var(--transition),
+    opacity var(--transition);
+}
+
+.item:last-child {
+  border-bottom: 0;
+}
+
+.item:hover {
+  background: #fafbfd;
+}
+
+.pending {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Чекбокс */
+.checkWrapper {
+  position: relative;
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.checkbox {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.checkbox:disabled {
+  cursor: not-allowed;
+}
+
+.checkMark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: transparent;
+  background: var(--color-surface);
+  border: 2px solid var(--color-border-strong);
+  border-radius: 8px;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.checkbox:hover:not(:disabled) + .checkMark {
+  border-color: var(--color-accent);
+}
+
+.checkbox:focus-visible + .checkMark {
+  border-color: var(--color-accent);
+  box-shadow: var(--focus-ring);
+}
+
+.checkbox:checked + .checkMark {
+  color: #fff;
+  background: var(--color-success);
+  border-color: var(--color-success);
+}
+
+.checkbox:active:not(:disabled) + .checkMark {
+  transform: scale(0.9);
+}
+
+/* Название */
+.title {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.completed .title {
+  color: var(--color-text-faint);
+  text-decoration: line-through;
+  text-decoration-color: var(--color-border-strong);
+}
+
+/* Действия */
+.actions {
+  flex: none;
+  display: flex;
+  gap: 2px;
+}
+
+/* На устройствах с курсором действия приглушены до наведения; на тач-экранах всегда видны. */
+@media (hover: hover) and (pointer: fine) {
+  .actions {
+    opacity: 0.6;
+    transition: opacity var(--transition);
+  }
+
+  .item:hover .actions,
+  .item:focus-within .actions {
+    opacity: 1;
+  }
+}
+
+.iconButton {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--color-text-muted);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  transition:
+    color var(--transition),
+    background-color var(--transition);
+}
+
+.iconButton:hover:not(:disabled) {
+  color: var(--color-text);
+  background: var(--color-surface-muted);
+}
+
+.iconButton.danger:hover:not(:disabled) {
+  color: var(--color-danger);
+  background: var(--color-danger-soft);
+}
+
+.iconButton.confirm {
+  color: var(--color-success);
+}
+
+.iconButton.confirm:hover:not(:disabled) {
+  color: var(--color-success);
+  background: var(--color-success-soft);
+}
+
+/* Подтверждение удаления */
+.confirmDelete {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  animation: fade-in-up 160ms ease both;
+}
+
+.confirmText {
+  margin-right: 2px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.dangerButton,
+.ghostButton {
+  height: 34px;
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.dangerButton {
+  color: #fff;
+  background: var(--color-danger);
+  border: 0;
+}
+
+.dangerButton:hover:not(:disabled) {
+  background: var(--color-danger-hover);
+}
+
+.ghostButton {
+  color: var(--color-text-muted);
+  background: var(--color-surface-muted);
+  border: 0;
+}
+
+.ghostButton:hover:not(:disabled) {
+  color: var(--color-text);
+}
+
+/* Редактирование */
+.editForm {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.editInput {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+}
+
+@media (max-width: 520px) {
+  .item {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .confirmText {
+    display: none;
+  }
+}

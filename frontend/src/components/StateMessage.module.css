@@ -1,0 +1,67 @@
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 48px 24px;
+  text-align: center;
+  animation: fade-in-up 240ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 8px;
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+  border-radius: 18px;
+}
+
+.iconDanger {
+  color: var(--color-danger);
+  background: var(--color-danger-soft);
+}
+
+.title {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.text {
+  max-width: 380px;
+  font-size: 14.5px;
+  color: var(--color-text-muted);
+}
+
+.loader {
+  color: var(--color-accent);
+}
+
+.spin {
+  animation: spin 800ms linear infinite;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  margin-top: 14px;
+  padding: 0 18px;
+  font-weight: 600;
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+  border: 0;
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition);
+}
+
+.button:hover:not(:disabled) {
+  background: #e1e4ff;
+}
+
+.button:disabled {
+  opacity: 0.7;
+}
