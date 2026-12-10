@@ -181,11 +181,22 @@ backend (браузеру нужен прямой доступ к API). Backend 
 **1. База данных**
 
 ```bash
-docker run -d --name todo-pg -p 5432:5432 \
+docker run -d --name todo-pg -p 5433:5432 \
   -e POSTGRES_USER=todo -e POSTGRES_PASSWORD=todo -e POSTGRES_DB=todo \
   postgres:16-alpine
 docker exec todo-pg createdb -U todo todo_test    # отдельная БД для тестов
 ```
+
+Порт `5433` выбран, чтобы не конфликтовать с PostgreSQL, уже установленным на машине (он обычно
+занимает `5432`). Соответственно используйте `localhost:5433` в `DATABASE_URL` (`backend/.env`) и
+`TEST_DATABASE_URL`:
+
+```bash
+export TEST_DATABASE_URL=postgresql+asyncpg://todo:todo@localhost:5433/todo_test
+```
+
+Если вы используете собственный PostgreSQL, создайте роль и базы вручную:
+`createuser todo --pwprompt && createdb -O todo todo && createdb -O todo todo_test`.
 
 **2. Backend**
 
@@ -213,13 +224,13 @@ npm run dev                          # http://localhost:5173
 
 | Переменная | Описание | Пример / по умолчанию |
 |---|---|---|
-| `DATABASE_URL` | Строка подключения к PostgreSQL. Подходит `postgresql://…` и `postgres://…` — драйвер `asyncpg` и параметр `sslmode` преобразуются автоматически | `postgresql+asyncpg://todo:todo@localhost:5432/todo` |
+| `DATABASE_URL` | Строка подключения к PostgreSQL. Подходит `postgresql://…` и `postgres://…` — драйвер `asyncpg` и параметр `sslmode` преобразуются автоматически | `postgresql+asyncpg://todo:todo@localhost:5433/todo` |
 | `CORS_ORIGINS` | Разрешённые origin'ы через запятую (без завершающего `/`). В production `*` запрещён — приложение не запустится | `http://localhost:5173,http://localhost:3000` |
 | `ENVIRONMENT` | `development` / `production` / `test` | `development` |
 | `APP_NAME` | Название приложения (заголовок Swagger) | `Todo List API` |
 | `LOG_LEVEL` | Уровень логирования | `INFO` |
 | `DB_POOL_SIZE`, `DB_MAX_OVERFLOW` | Параметры пула соединений | `5`, `5` |
-| `TEST_DATABASE_URL` | Только для тестов. Имя БД **должно** заканчиваться на `_test` | `postgresql+asyncpg://todo:todo@localhost:5432/todo_test` |
+| `TEST_DATABASE_URL` | Только для тестов. Имя БД **должно** заканчиваться на `_test` | `postgresql+asyncpg://todo:todo@localhost:5433/todo_test` |
 
 ### Frontend (`frontend/.env`)
 
@@ -264,7 +275,7 @@ alembic upgrade head --sql                             # показать SQL б
 ```bash
 cd backend
 # БД todo_test должна существовать (см. «Локальный запуск»)
-pytest                                    # использует TEST_DATABASE_URL или localhost:5432/todo_test
+pytest                                    # использует TEST_DATABASE_URL или localhost:5433/todo_test
 TEST_DATABASE_URL=postgresql+asyncpg://user:pass@host:5432/mydb_test pytest
 ruff check . && ruff format --check .
 ```

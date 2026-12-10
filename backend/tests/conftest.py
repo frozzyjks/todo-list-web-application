@@ -13,7 +13,7 @@ from pathlib import Path
 # случайно созданный движок приложения указывал на тестовую БД.
 TEST_DATABASE_URL = os.environ.get(
     "TEST_DATABASE_URL",
-    "postgresql+asyncpg://todo:todo@localhost:5432/todo_test",
+    "postgresql+asyncpg://todo:todo@localhost:5433/todo_test",
 )
 os.environ["DATABASE_URL"] = TEST_DATABASE_URL
 os.environ["ENVIRONMENT"] = "test"
@@ -71,8 +71,20 @@ def test_database_url() -> str:
 def migrated_database(test_database_url: str) -> Iterator[None]:
     """Пересоздаёт схему тестовой БД миграциями: downgrade base -> upgrade head."""
     config = _alembic_config(test_database_url)
-    command.downgrade(config, "base")
-    command.upgrade(config, "head")
+    try:
+        command.downgrade(config, "base")
+        command.upgrade(config, "head")
+    except Exception as error:
+        database = make_url(test_database_url)
+        pytest.exit(
+            "Cannot prepare the test database "
+            f"{database.database!r} at {database.host}:{database.port} "
+            f"as user {database.username!r}: {error.__class__.__name__}: {error}\n"
+            "Create the database/role or set TEST_DATABASE_URL, e.g.\n"
+            "  TEST_DATABASE_URL=postgresql+asyncpg://USER:PASS@localhost:5433/todo_test pytest\n"
+            "See README: 'Локальный запуск без Docker'.",
+            returncode=2,
+        )
     yield
 
 
