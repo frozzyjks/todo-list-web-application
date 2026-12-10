@@ -6,11 +6,15 @@
 
 | | |
 |---|---|
-| **GitHub** | _не опубликовано — см. [раздел «Публикация на GitHub»](#публикация-на-github)_ |
-| **Работающий сайт (Vercel)** | _не опубликовано — см. [раздел «Деплой»](#деплой)_ |
-| **Backend API / Swagger** | _не опубликовано_; локально: <http://localhost:8000/docs> |
+| **GitHub** | <https://github.com/frozzyjks/todo-list-web-application> |
+| **Работающий сайт (Vercel)** | <https://todo-list-web-applicationn-cwcp.vercel.app> |
+| **Backend API** | <https://todo-api-tutz.onrender.com> |
+| **Swagger** | <https://todo-api-tutz.onrender.com/docs> |
+| **Health** | <https://todo-api-tutz.onrender.com/health> |
 
-> Ссылки появятся здесь после публикации. Я намеренно не указываю несуществующие адреса.
+> Backend работает на бесплатном тарифе Render: после ~15 минут простоя сервис «засыпает», и первый
+> запрос может идти 30–60 секунд. Если при первом открытии сайта видна ошибка загрузки — подождите
+> минуту и нажмите «Повторить».
 
 ## Содержание
 
@@ -471,9 +475,10 @@ curl -s -i -H "Origin: https://<your-app>.vercel.app" $API/api/v1/tasks | grep -
 Затем на сайте: создайте задачу → отметьте выполненной → удалите → перезагрузите страницу и убедитесь,
 что состояние сохранилось.
 
-**Статус:** деплой в рамках разработки **не выполнялся** — у среды разработки не было авторизации в
-Vercel/Render/GitHub. Все конфигурации подготовлены и проверены локально (Docker Compose-стек
-со всеми компонентами работает).
+**Статус:** frontend (Vercel), backend и PostgreSQL (Render) развёрнуты, ссылки — в начале README.
+Работа production-окружения проверена запросами к реальному API: preflight/CORS с домена Vercel,
+`POST` → `PATCH` → `GET ?status=completed` → `DELETE` → `404` на удалённую задачу, `422` на пустой
+заголовок, `/health` (`database: ok`) и `/docs`.
 
 ## Публикация на GitHub
 
