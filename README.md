@@ -428,6 +428,11 @@ curl -X POST http://localhost:8000/api/v1/tasks -H "Content-Type: application/js
 | Start Command | `alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'` |
 | Health Check Path | `/health` |
 
+> **Регион БД и сервиса должен совпадать.** Internal Database URL (`dpg-…-a`) работает только внутри
+> одного региона Render. Если БД в Oregon, а сервис во Frankfurt, миграции падают с
+> `socket.gaierror: [Errno -2] Name or service not known`. Создавайте оба ресурса в одном регионе
+> (в `render.yaml` это `frankfurt`).
+
 Переменные окружения: `DATABASE_URL` (Internal Database URL созданной БД — `postgresql://…`
 подходит как есть), `CORS_ORIGINS` (URL frontend), `ENVIRONMENT=production`, `APP_NAME`.
 

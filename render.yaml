@@ -4,6 +4,9 @@ databases:
   - name: todo-db
     databaseName: todo
     user: todo
+    # Регион БД ДОЛЖЕН совпадать с регионом web-сервиса: внутренний хост БД (dpg-...-a)
+    # резолвится только внутри одного региона, иначе "Name or service not known".
+    region: frankfurt
     plan: free # у free-плана БД ограниченный срок жизни; для постоянного использования выберите платный план
 
 services:
