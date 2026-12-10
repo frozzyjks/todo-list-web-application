@@ -1,0 +1,72 @@
+[project]
+name = "todo-list-backend"
+version = "1.0.0"
+description = "REST API для приложения To-Do List (FastAPI + SQLAlchemy 2.0 async + PostgreSQL)"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115,<1.0",
+    "uvicorn[standard]>=0.32,<1.0",
+    "pydantic>=2.9,<3.0",
+    "pydantic-settings>=2.6,<3.0",
+    "sqlalchemy[asyncio]>=2.0.36,<2.1",
+    "asyncpg>=0.30,<1.0",
+    "alembic>=1.14,<2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3,<10",
+    "pytest-asyncio>=0.24,<2",
+    "httpx>=0.27,<1.0",
+    "ruff>=0.8",
+]
+
+# Проект — приложение, а не библиотека: пакет не устанавливается,
+# pip используется только для установки зависимостей.
+[tool.setuptools]
+py-modules = []
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["migrations/versions"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes
+    "I",        # isort
+    "B",        # flake8-bugbear
+    "UP",       # pyupgrade
+    "N",        # pep8-naming
+    "S",        # flake8-bandit
+    "ASYNC",    # flake8-async
+    "C4",       # flake8-comprehensions
+    "SIM",      # flake8-simplify
+    "RUF",      # ruff-specific
+    "D",        # pydocstyle
+]
+ignore = [
+    "D203", "D213",  # конфликтуют с D211 / D212
+    "D100", "D104",  # docstring для модуля/пакета не обязателен
+    "D105", "D107",  # docstring для magic-методов и __init__ не обязателен
+    "B008",          # Depends() в аргументах — штатный паттерн FastAPI
+    "RUF001", "RUF002", "RUF003",  # кириллица в строках и комментариях — осознанно
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "D"]
+"migrations/**" = ["D"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
